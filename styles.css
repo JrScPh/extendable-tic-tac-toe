@@ -11,10 +11,28 @@ header {
     text-align: center;
 }
 
-#boardContainer {
+.hidden {
+    display: none;
+}
+
+#restart-dialog {
+    position: fixed;
+    background-color: white;
+    padding: 1em;
+    border-radius: 8px;
+    gap: 0.5em;
+    border: 1px solid black;
+}
+
+#restart-dialog button {
+    font-size: 4vmin;
+    cursor: pointer;
+}
+
+#board {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
     width: 80vmin;
     height: 80vmin;
 }
