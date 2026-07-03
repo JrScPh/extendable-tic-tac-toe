@@ -15,7 +15,7 @@ header {
     display: none;
 }
 
-#restart-dialog {
+#setup-dialog {
     position: fixed;
     background-color: white;
     padding: 1em;
@@ -24,7 +24,7 @@ header {
     border: 1px solid black;
 }
 
-#restart-dialog button {
+#setup-dialog button {
     font-size: 4vmin;
     cursor: pointer;
 }

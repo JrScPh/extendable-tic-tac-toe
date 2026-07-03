@@ -1,10 +1,16 @@
 const statusHeader = document.getElementById("status");
 const subtitleHeader = document.getElementById("subtitle");
-const restartDialog = document.getElementById("restart-dialog");
-restartDialog.addEventListener('click', () => {
-    startGame();
-    restartDialog.classList.add("hidden");
+const setupDialog = document.getElementById("setup-dialog");
+const xButton = document.getElementById("x");
+const oButton = document.getElementById("o");
+xButton.addEventListener('click', () => {
+    startGame("X");
+    setupDialog.classList.add("hidden");
 });
+oButton.addEventListener('click', () => {
+    startGame("O");
+    setupDialog.classList.add("hidden");
+})
 
 let board = [];
 let boardSize = 3;
@@ -13,12 +19,19 @@ let turns = 0;
 let status = "ongoing";
 let winCondition = 3;
 
-function startGame() {
+function startGame(playerPiece) {
     board = Array(boardSize).fill(null).map(() => Array(boardSize).fill(null));
     currentPlayer = 'X';
     turns = 0;
     status = "ongoing";
+    statusHeader.textContent = status;
+    subtitleHeader.textContent = "X to play";
     drawBoard();
+    if (playerPiece === 'O') {
+        const botMove = chooseBotMove('X');
+        ret = makeMove(botMove[0], botMove[1]);
+        updateStatus(ret, botMove[0], botMove[1], 'X');
+    }
 }
 
 function drawBoard() {
@@ -59,11 +72,11 @@ function updateStatus(ret, row, col, piecePlayed) {
     if (ret.winner) {
         statusHeader.textContent = "Game Over";
         subtitleHeader.textContent = `${ret.winner} wins!`;
-        restartDialog.classList.remove("hidden");
+        setupDialog.classList.remove("hidden");
     } else if (status === "draw") {
         statusHeader.textContent = "Game Over";
         subtitleHeader.textContent = "Draw, nobody wins!";
-        restartDialog.classList.remove("hidden");
+        setupDialog.classList.remove("hidden");
     } else {
         statusHeader.textContent = "Ongoing";
         subtitleHeader.textContent = `${currentPlayer}'s turn`;
